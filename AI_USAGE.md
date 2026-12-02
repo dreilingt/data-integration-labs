@@ -90,9 +90,9 @@ Available in [our team's repository](https://github.com/Esmaa21/Data-Integration
 **Rejected:** the loop version of the first code.\
 **Checked:** manually checked on the website.
 
-## 02.12.2026 Lab 5 Task 1–6
+## 02.12.2026 Lab 5, Task 6
 **Tool and model:** ChatGPT (OpenAI), GPT-6.\
-**Prompts:** (summarised): Explain how to scrape Oscar-winning films from the website using my code draft I have already prepared.\ 
+**Prompts:** (summarised): Explain how to scrape Oscar-winning films from the website using my code draft I have already prepared.\
 **Output:** explanations and Python code for the task.\
 **Accepted:** explanations and the final version of the code.\
 **Changed/rejected:** I corrected column names in the code to match the actual JSON data (`title`, `year`, `awards`, `nominations`, `best_picture`).\
