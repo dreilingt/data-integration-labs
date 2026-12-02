@@ -48,3 +48,52 @@ Available in the shared [co2-pipeline](https://github.com/dreilingt/co2-pipeline
 
 ## 28.11.2026 Lab 4, Task 8
 Available in [our team's repository](https://github.com/Esmaa21/Data-Integration-3.3.git) in [AI_USAGE.md](https://github.com/Esmaa21/Data-Integration-3.3/blob/main/AI_USAGE.md)
+
+## 30.11.2026 Lab 5, Task 1
+**Tool and model:** Claude (Anthropic), Claude Sonnet 5.5.\
+**Prompts:** "Check the info I found after inspecting the page and create a structured text based on it, in Markdown"; "How to add date of my check in the code"\
+**Output:** Markdown answers for Task 1.\
+**Accepted:** structure of the Markdown answers (selector table, URL pattern); `can_fetch()` with a scraper name.\
+**Changed:** kept the slide code (requests.get, no Session) and my own scraper name "DIS-TH-KOELN"; found selectors and URL pattern myself in DevTools.\
+**Rejected:** a Session-based version for robots.txt\
+**Checked:** `can_fetch()` gave True for `/pages/forms/` and False for `/lessons/`; `Crawl-delay` is None; compared with the robots.txt text in the browser.
+
+## 30.11.2026 Lab 5, Task 2
+**Tool and model:** Claude (Anthropic), Claude Sonnet 5.5.\
+**Prompt:** "Help me write step-by-step `fetch()` with Session, `get_page(n)` with a cache in data/raw/, and pagination that finds the number of pages by itself."\
+**Output:** `fetch()`, `get_page()`, request counter, `find_n_pages()`, page loop.\
+**Accepted:** `get_page()` with cache and sleep(1-3 s) only after a download; the request counter.\
+**Changed/rejected:** the slide loop `range(1, 4)` with `per_page`, because the page count is hard-coded and the lab requires finding it automatically.\
+**Checked:** 24 pages found automatically; second run: 0 from server, 24 from cache; 24 files in data/raw/.
+
+## 30.11.2026 Lab 5, Task 3
+**Tool and model:** Claude (Anthropic), Claude Sonnet 5.5.\
+**Prompts:** (summarised): Help me write `parse_page(html)` with Beautiful Soup, explaining each step.\
+**Output:** `parse_page()`, code to build the DataFrame.\
+**Accepted:** header from <th>, rows from tr.team, empty cells kept empty.\
+**Changed/rejected:** the expected row count of 600 suggested by the agent (wrong, last page is not full).\
+**Checked:** 9 column names match the page; rows per page [25 x 23, 7] = 582
+
+## 30.11.2026 - 01.12.2026 Lab 5, Task 4
+**Tool and model:** Claude (Anthropic), Claude Sonnet 5.5.\
+**Prompts:** (summarised): Help me write assert checks (explaining the concept); check my notes with the results and make a Markdown file based on them.\
+**Output:** assert checks 1-4 + missing-value check, "Data origin" text.\
+**Accepted:** all assert checks after running them manually, "Data origin" text.\
+**Checked:** all asserts passed; 3 random rows compared with the website - all match; OT Losses empty in 224 of 224 rows for 1990-1998; read the site's FAQ in the browser for "Data origin" text.
+
+## 01.12.2026 - 02.12.2026 Lab 5, Task 5
+**Tool and model:** Claude (Anthropic), Claude Sonnet 5.5.\
+**Prompts:** "Help me answer the questions using pandas: most wins in 1990/2000/2010, number of teams in 1991/2001/2011. I am thinking of using `nlargest()` and `value_counts()`".\
+**Output:** filtering with nlargest(), alternatives for counting rows.\
+**Accepted:** boolean indexing and `nlargest(3, "Wins")` to spot ties.\
+**Changed:** wrote my own code without a loop and decided to use `value_counts()` despite other options (`len()`, `groupby("Year").size()`).\
+**Rejected:** the loop version of the first code.\
+**Checked:** manually checked on the website.
+
+## 02.12.2026 Lab 5 Task 1–6
+**Tool and model:** ChatGPT (OpenAI), GPT-6.\
+**Prompts:** (summarised): Explain how to scrape Oscar-winning films from the website using my code draft I have already prepared.\ 
+**Output:** explanations and Python code for the task.\
+**Accepted:** explanations and the final version of the code.\
+**Changed/rejected:** I corrected column names in the code to match the actual JSON data (`title`, `year`, `awards`, `nominations`, `best_picture`).\
+**Checked:** I inspected the AJAX request in browser DevTools, checked the number of films, verified the cache behavior and compared the results with the website.
