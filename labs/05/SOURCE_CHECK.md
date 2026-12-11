@@ -4,6 +4,7 @@
 We will use nine tables from this source, covering the concert tours of our five selected artists.
 
 Data used: Concert date, city, and country, taken from the tour date tables (9 in total). This data will be used to calculate the number of concerts held in Germany each month.
+
 2. Data ladder: To be added
 3. robots.txt (checked 2026-12-11 08:41):\
 For `User-agent: *`, the paths `/w/` and `/api/` are disallowed, so `can_fetch()` returned `False` for `/w/api.php` and `/api/rest_v1/...`. 
